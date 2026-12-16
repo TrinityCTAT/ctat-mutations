@@ -273,7 +273,7 @@ workflow annotate_variants_wf {
     }
 
 
-    if (incl_cosmic && ! defined(ExistingAnnots.COSMIC_done) ) {
+    if (incl_cosmic && defined(cosmic_vcf) && ! defined(ExistingAnnots.COSMIC_done) ) {
         call annotate_cosmic_variants {
             input:
                 input_vcf = select_first([annotate_blat_ED.vcf, annotate_splice_distance.vcf, annotate_homopolymers_n_entropy.vcf, annotate_repeats.vcf, annotate_PASS_reads.vcf, annotate_RNA_editing.vcf, annotate_gnomad.vcf, annotate_dbsnp.vcf, snpEff.vcf, left_norm_vcf.vcf, input_vcf]),

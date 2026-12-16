@@ -425,8 +425,14 @@ def main():
     input_json["gnomad_vcf_index"] = gnomad_vcf_index
     input_json["rna_editing_vcf"] = rna_editing_vcf
     input_json["rna_editing_vcf_index"] = rna_editing_vcf_index
-    input_json["cosmic_vcf"] = cosmic_vcf
-    input_json["cosmic_vcf_index"] = cosmic_vcf_index
+    if os.path.exists(cosmic_vcf):
+        input_json["cosmic_vcf"] = cosmic_vcf
+        input_json["cosmic_vcf_index"] = cosmic_vcf_index
+    else:
+        # COSMIC is not distributed with the ctat mutation lib (license terms). Users with a COSMIC
+        # license can add it with mutation_lib_prep/cosmic_integrator.py (see the wiki).
+        logger.info("No cosmic.vcf.gz in {}; skipping COSMIC annotation".format(ctat_mutation_lib_path))
+        input_json["incl_cosmic"] = False
     input_json["repeat_mask_bed"] = repeat_mask_bed
     input_json["ref_splice_adj_regions_bed"] = ref_splice_adj_regions_bed
     input_json["ref_bed"] = ref_bed
