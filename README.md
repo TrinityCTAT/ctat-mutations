@@ -1,12 +1,11 @@
 # ctat-mutations
 
-
-*******************
->Note, ctat-mutations is no longer being actively developed or maintained. Please explore available alternatives.
-*******************
+> **CTAT-Mutations has been succeeded by [ctat-mutations-DV](https://github.com/MethodsDev/ctat-mutations-DV).** It calls variants with DeepVariant and supports Illumina, PacBio long-read and single-cell RNA-seq. This repository is no longer developed or maintained. New users should start with the [ctat-mutations-DV documentation](https://github.com/MethodsDev/ctat-mutations-DV/wiki).
 
 
-Click the [Wiki](https://github.com/NCIP/ctat-mutations/wiki) link at top for the ctat-mutation documentation.
+
+
+The documentation for this older pipeline remains in the [Wiki](https://github.com/NCIP/ctat-mutations/wiki).
 
 
 Easiest to use leveraging Docker or Singularity:  https://github.com/NCIP/ctat-mutations/wiki/ctat_mutations_docker_singularity
